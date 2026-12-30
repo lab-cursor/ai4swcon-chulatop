@@ -18,7 +18,7 @@ Commit after each step.
 
 ## Step 1: Get ready
 
-1. Install [Claude Code](https://code.claude.com/docs/en/quickstart) and [`jq`](https://jqlang.org/download/).
+1. Install [Claude Code](https://code.claude.com/docs/en/quickstart).
    On Windows, also install [Git for Windows](https://git-scm.com/downloads/win)
    and use Git Bash.
 2. Fork this repository on GitHub. Then clone your fork and create a branch:
@@ -49,7 +49,7 @@ Create these five files. The linked pages show the format of each one.
 |---|---|---|
 | `CLAUDE.md` | Give the test command, two or more project rules, and one fact that Claude cannot learn from the code. One rule must say that tests come from `SPEC.md`, not from `chulatop.py`. | [Memory](https://code.claude.com/docs/en/memory) |
 | `.claude/settings.json` | Allow `pytest` and `git diff`. Deny reading `.env` and deny `git push`. Register the hook below. | [Permissions](https://code.claude.com/docs/en/permissions) |
-| `.claude/hooks/format.sh` | Run `ruff format` on each Python file after Claude edits it. | [Hooks](https://code.claude.com/docs/en/hooks) |
+| `.claude/hooks/format.sh` | After each edit by Claude, format all Python files with `ruff format "$CLAUDE_PROJECT_DIR"`. | [Hooks](https://code.claude.com/docs/en/hooks) |
 | `.claude/skills/add-case/SKILL.md` | `/add-case <edge case>` finds the case in `SPEC.md`, writes a failing test, fixes the code and runs `pytest`. If the spec does not cover the case, it stops and asks you. | [Skills](https://code.claude.com/docs/en/skills) |
 | `.claude/agents/code-reviewer.md` | Check a change against `SPEC.md` and `CLAUDE.md`, and report bugs and missing tests. It must not be able to edit files. | [Subagents](https://code.claude.com/docs/en/sub-agents) |
 
