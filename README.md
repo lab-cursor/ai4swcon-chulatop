@@ -1,5 +1,7 @@
 # chulatop
 
+**English** | [ภาษาไทย](README.th.md)
+
 In this lab, you set up Claude Code for a small project. You then use it to
 build `chulatop`, a tool that prints the top three exam scores, highest first.
 
@@ -14,7 +16,8 @@ the Claude Code files and the review matter much more.
 | Branch, pull request and review | 20% |
 | `chulatop.py` | 5% |
 
-Commit after each step.
+Commit after each step. Write `SPEC.md`, `SETUP.md` and your pull request
+review in **English**.
 
 ## Step 1: Get ready
 
