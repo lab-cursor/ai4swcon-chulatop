@@ -45,7 +45,9 @@ and tests exist, `terptop.py` itself can be AI-drafted; that's expected.
 
 ## Set up Claude Code
 
-Create the files below before you write the spec. The slide numbers refer
+Fork and clone this repository first (steps 1 and 2 of the
+[workflow](#workflow)). Then create the files below before you write the
+spec. The slide numbers refer
 to the Week 1 slides. The slides use a task list as their example, so adapt
 each file to `terptop` instead of copying it.
 
@@ -142,23 +144,36 @@ Never put a real password or key in `.env` for this test.
 
 ## Workflow
 
-1. Create a branch for your work.
-2. Create the Claude Code files, test them, record the results in
+1. Fork this repository on GitHub, then clone **your fork**:
+
+   ```sh
+   git clone https://github.com/YOUR_USERNAME/ai4swcon-terptop.git
+   cd ai4swcon-terptop
+   ```
+
+2. Create a branch for your work.
+3. Create the Claude Code files, test them, record the results in
    `SETUP.md`, and commit.
-3. Write `SPEC.md`, covering the edge cases above.
-4. Write `test_terptop.py` against the spec -- before, or independent of,
+4. Write `SPEC.md`, covering the edge cases above.
+5. Write `test_terptop.py` against the spec -- before, or independent of,
    the implementation. Run it and see it fail.
-5. Implement `terptop.py` (AI assistance is fine) until the tests pass.
-6. Use `/add-case` at least once, for an edge case that your tests do not
+6. Implement `terptop.py` (AI assistance is fine) until the tests pass.
+7. Use `/add-case` at least once, for an edge case that your tests do not
    cover yet.
-7. Push your branch and open a PR. All tests must pass locally before
-   merging.
-8. Ask Claude to review the change with the `code-reviewer` agent. Then read
+8. Push your branch and open a PR **inside your own fork**. GitHub selects
+   the original repository by default, so change **base repository** to
+   `YOUR_USERNAME/ai4swcon-terptop` before you create the PR. All tests must
+   pass locally before merging.
+9. Ask Claude to review the change with the `code-reviewer` agent. Then read
    the change yourself and write your own review on the PR: what the agent
    found, whether you agree, and what it missed.
-9. Fix what needs fixing, then merge.
+10. Fix what needs fixing, then merge.
 
 Commit after each step, so you always have a point to go back to.
+
+## Submission
+
+Submit the URL of your fork to MyCourseVille. It looks like `https://github.com/YOUR_USERNAME/ai4swcon-terptop`.
 
 ## Grading weight
 
@@ -190,7 +205,7 @@ everything you submit -- verify before you rely.
 ## File structure
 
 ```
-terptop/
+ai4swcon-terptop/
 ├── README.md                  what this is, how to run it
 ├── CLAUDE.md                  what Claude should know -- written by YOU
 ├── SETUP.md                   your setup tests and AI use -- written by YOU
