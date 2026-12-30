@@ -1,7 +1,7 @@
-# terptop
+# chulatop
 
 In this lab, you set up Claude Code for a small project. You then use it to
-build `terptop`, a tool that prints the top three exam scores, highest first.
+build `chulatop`, a tool that prints the top three exam scores, highest first.
 
 The code is the smallest part of your grade. The specification, the tests,
 the Claude Code files and the review matter much more.
@@ -9,10 +9,10 @@ the Claude Code files and the review matter much more.
 | What you hand in | Weight |
 |---|---:|
 | `SPEC.md` | 30% |
-| `test_terptop.py` | 25% |
+| `test_chulatop.py` | 25% |
 | Claude Code files and `SETUP.md` | 20% |
 | Branch, pull request and review | 20% |
-| `terptop.py` | 5% |
+| `chulatop.py` | 5% |
 
 Commit after each step.
 
@@ -24,8 +24,8 @@ Commit after each step.
 2. Fork this repository on GitHub. Then clone your fork and create a branch:
 
    ```sh
-   git clone https://github.com/YOUR_USERNAME/ai4swcon-terptop.git
-   cd ai4swcon-terptop
+   git clone https://github.com/YOUR_USERNAME/ai4swcon-chulatop.git
+   cd ai4swcon-chulatop
    git switch -c my-work
    ```
 
@@ -47,7 +47,7 @@ Create these five files. The linked pages show the format of each one.
 
 | File | What it must do | Format |
 |---|---|---|
-| `CLAUDE.md` | Give the test command, two or more project rules, and one fact that Claude cannot learn from the code. One rule must say that tests come from `SPEC.md`, not from `terptop.py`. | [Memory](https://code.claude.com/docs/en/memory) |
+| `CLAUDE.md` | Give the test command, two or more project rules, and one fact that Claude cannot learn from the code. One rule must say that tests come from `SPEC.md`, not from `chulatop.py`. | [Memory](https://code.claude.com/docs/en/memory) |
 | `.claude/settings.json` | Allow `pytest` and `git diff`. Deny reading `.env` and deny `git push`. Register the hook below. | [Permissions](https://code.claude.com/docs/en/permissions) |
 | `.claude/hooks/format.sh` | Run `ruff format` on each Python file after Claude edits it. | [Hooks](https://code.claude.com/docs/en/hooks) |
 | `.claude/skills/add-case/SKILL.md` | `/add-case <edge case>` finds the case in `SPEC.md`, writes a failing test, fixes the code and runs `pytest`. If the spec does not cover the case, it stops and asks you. | [Skills](https://code.claude.com/docs/en/skills) |
@@ -83,16 +83,16 @@ Create `SETUP.md` and write down:
 - how you used AI in this lab, and one suggestion from Claude that you
   rejected or corrected (finish this part at the end)
 
-## Step 4: Build terptop
+## Step 4: Build chulatop
 
 1. **Write `SPEC.md`.** Decide what the tool does in each case:
    - two students tie, for example for third place
    - there are fewer than three scores, or none
    - a score is invalid, such as text, a negative number or one out of range
    - how the user gives the scores, and exactly what the output looks like
-2. **Write `test_terptop.py` from the spec**, not from the code. Run `pytest`
+2. **Write `test_chulatop.py` from the spec**, not from the code. Run `pytest`
    and see the tests fail.
-3. **Write `terptop.py`** until the tests pass. Claude can draft it.
+3. **Write `chulatop.py`** until the tests pass. Claude can draft it.
 4. **Use `/add-case`** at least once, for a case that your tests do not cover
    yet.
 
@@ -101,12 +101,12 @@ Create `SETUP.md` and write down:
 1. Push your branch from your own terminal.
 2. Open a pull request **inside your own fork**. GitHub selects the original
    repository by default, so change **base repository** to
-   `YOUR_USERNAME/ai4swcon-terptop`.
+   `YOUR_USERNAME/ai4swcon-chulatop`.
 3. Ask Claude to review the change with the `code-reviewer` agent. Type this
    in Claude Code:
 
    ```text
-   Use the code-reviewer agent to review terptop.py and test_terptop.py against SPEC.md and CLAUDE.md. Report bugs and missing tests.
+   Use the code-reviewer agent to review chulatop.py and test_chulatop.py against SPEC.md and CLAUDE.md. Report bugs and missing tests.
    ```
 
 4. Read the change yourself. Write your own review on the pull request: what
@@ -115,7 +115,7 @@ Create `SETUP.md` and write down:
 
 ## Submission
 
-Submit the URL of your fork to MyCourseVille. It looks like `https://github.com/YOUR_USERNAME/ai4swcon-terptop`.
+Submit the URL of your fork to MyCourseVille. It looks like `https://github.com/YOUR_USERNAME/ai4swcon-chulatop`.
 
 ## Rules
 

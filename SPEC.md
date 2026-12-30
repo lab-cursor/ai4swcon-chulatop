@@ -1,3 +1,3 @@
-# terptop -- Spec
+# chulatop -- Spec
 
-<!-- TODO: describe what terptop does and its requirements. -->
+<!-- TODO: describe what chulatop does and its requirements. -->
