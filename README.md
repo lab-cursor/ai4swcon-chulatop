@@ -102,7 +102,13 @@ Create `SETUP.md` and write down:
 2. Open a pull request **inside your own fork**. GitHub selects the original
    repository by default, so change **base repository** to
    `YOUR_USERNAME/ai4swcon-terptop`.
-3. Ask Claude to review the change with the `code-reviewer` agent.
+3. Ask Claude to review the change with the `code-reviewer` agent. Type this
+   in Claude Code:
+
+   ```text
+   Use the code-reviewer agent to review terptop.py and test_terptop.py against SPEC.md and CLAUDE.md. Report bugs and missing tests.
+   ```
+
 4. Read the change yourself. Write your own review on the pull request: what
    the agent found, whether you agree, and what it missed.
 5. Fix the problems, check that all tests pass, and merge.
