@@ -187,7 +187,9 @@ This is what it looks like in VS Code:
 
 This is what it looks like in the terminal:
 
-<img src="images/status-cli.png" width="500" alt="The Status tab in the terminal, with the line Setting sources: User settings, Shared project settings highlighted">
+<img src="images/status-cli.png" width="700" alt="The Status tab in the terminal, with the line Setting sources: User settings, Shared project settings highlighted">
+
+<br>
 
 **Check 2: `/permissions`**
 
