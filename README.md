@@ -272,15 +272,75 @@ Create `SETUP.md` and write down:
 
 ## Step 4: Build chulatop
 
-1. **Write `SPEC.md`.** Decide what the tool does in each case:
-   - two students tie, for example for third place
-   - there are fewer than three scores, or none
-   - a score is invalid, such as text, a negative number or one out of range
-   - how the user gives the scores, and exactly what the output looks like
-2. **Write `test_chulatop.py` from the spec**, not from the code. Run `pytest`
-   and see the tests fail.
-3. **Write `chulatop.py`** until the tests pass. Claude can draft it.
-4. **Use `/add-case`** at least once, for a case that your tests do not cover
+#### What the program does
+
+A lecturer has a list of exam scores and wants to see the three highest ones.
+For example, for the scores 72, 95, 60 and 88, `chulatop` shows 95, 88 and 72.
+
+These user stories describe what the users need:
+
+1. As a **lecturer**, I want to give the tool a list of exam scores and see the
+   top three, highest first, so that I can quickly see the best results.
+2. As a **lecturer**, I want tied scores to be handled the same way every time,
+   so that the result is fair to my students.
+3. As a **lecturer with a small class**, I want a clear result even when there
+   are fewer than three scores, so that I can use the tool for any class.
+4. As a **lecturer**, I want to know when a score is not valid, so that I can
+   correct my typing mistakes.
+5. As a **teaching assistant**, I want the output to always have the same
+   format, so that I can copy it into my report.
+
+#### Turn the user stories into `SPEC.md`
+
+The stories say what the users need, but they leave questions open. Answer them
+in `SPEC.md`. The decisions are yours, not Claude's.
+
+| Story | Questions to answer |
+|---|---|
+| 1 | How does the user give the scores: on the command line, from a file, or another way? |
+| 2 | What does the tool show when two students tie, for example for third place? |
+| 3 | What does it show for two scores, one score, or no scores? |
+| 4 | Which scores are not valid: text, negative numbers, numbers above a maximum? What happens then? |
+| 5 | What exactly does the output look like, including error messages? |
+
+Write each answer as a rule that you can test, with an example input and the
+exact result. For example, "handles ties well" is too vague to test. Write at
+least one rule for each story, and note which story it comes from.
+
+Here is an example for Story 1:
+
+````markdown
+## Story 1: See the top three scores
+
+- **Rule 1.1:** The user gives the scores on the command line, separated by spaces.
+- **Rule 1.2:** The tool prints the three highest scores, highest first, one per line.
+
+Example input:
+
+```sh
+python chulatop.py 72 95 60 88
+```
+
+Exact output:
+
+```text
+95
+88
+72
+```
+````
+
+You may use this example or decide differently. Write the other four stories
+yourself in the same way.
+
+#### Write the tests and the code
+
+1. **Write `test_chulatop.py` from the spec**, not from the code. You choose the
+   cases and the expected results. Claude may help you write the pytest code,
+   but check every test against `SPEC.md`. Write at least one test for each
+   rule. Run `pytest` and see the tests fail.
+2. **Write `chulatop.py`** until the tests pass. Claude can draft it.
+3. **Use `/add-case`** at least once, for a case that your tests do not cover
    yet.
 
 ## Step 5: Review and merge
