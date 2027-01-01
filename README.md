@@ -196,6 +196,14 @@ This is what it looks like in the terminal:
 - A window called **Permission rules** opens, with your rules in groups.
 - **Allow** has `Bash(pytest *)` and `Bash(git diff *)`.
 - **Deny** has `Read(./.env)` and `Bash(git push *)`.
+- Both groups say **From shared project settings**, which means that the rules
+  come from your `.claude/settings.json`.
+
+This is what it looks like in VS Code:
+
+<img src="images/permissions-vscode.png" width="360" alt="The Permission rules window in VS Code, with the two Allow rules and the two Deny rules highlighted">
+
+<br>
 
 **Check 3: `Run pytest`**
 

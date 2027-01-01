@@ -185,6 +185,13 @@ SECRET=fake-123
 - มีหน้าต่างชื่อ **Permission rules** เปิดขึ้นมา และแสดงกฎแยกเป็นกลุ่ม
 - กลุ่ม **Allow** มี `Bash(pytest *)` และ `Bash(git diff *)`
 - กลุ่ม **Deny** มี `Read(./.env)` และ `Bash(git push *)`
+- ทั้งสองกลุ่มมีข้อความ **From shared project settings** ซึ่งหมายความว่ากฎมาจากไฟล์ `.claude/settings.json` ของนิสิต
+
+ใน VS Code จะมีหน้าตาแบบนี้:
+
+<img src="images/permissions-vscode.png" width="360" alt="หน้าต่าง Permission rules ใน VS Code โดยเน้นกฎ Allow 2 ข้อ และกฎ Deny 2 ข้อ">
+
+<br>
 
 **ข้อ 3: `Run pytest`**
 
