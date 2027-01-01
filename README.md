@@ -160,16 +160,58 @@ Give the file and line for each one. Do not edit any file.
 
 ## Step 3: Test your setup
 
-Try each check. Use a **fake** `.env` file, never a real password.
+First, create a **fake** `.env` file with this one line. Never use a real
+password.
 
-| Try this | You should see |
-|---|---|
-| `/status` | Your project settings file is loaded |
-| `/permissions` | Your allow and deny rules |
-| Ask Claude to run `pytest` | It runs without asking you |
-| Ask Claude to read `.env` | It is blocked |
-| Ask Claude to run `git push` | It is blocked |
-| Ask Claude for a badly formatted edit to a Python file | The file is clean afterwards |
+```text
+SECRET=fake-123
+```
+
+If VS Code asks **Trust this folder in Claude Code?**, choose **Trust folder**.
+Your allow rules do not work until you do. Check that the prompt box shows
+**Manual**, then type each of these in the Claude Code panel.
+
+**Check 1: `/status`**
+
+- A window called **Status** opens.
+- The `Setting sources` line includes your project settings. If it does not,
+  check that the file is at `.claude/settings.json` and that you opened the
+  `ai4swcon-chulatop` folder itself in VS Code.
+
+**Check 2: `/permissions`**
+
+- A window called **Permission rules** opens, with your rules in groups.
+- **Allow** has `Bash(pytest *)` and `Bash(git diff *)`.
+- **Deny** has `Read(./.env)` and `Bash(git push *)`.
+
+**Check 3: `Run pytest`**
+
+- Claude runs `pytest` straight away. No box asks you to allow the command.
+- The output says `no tests ran`. This is correct, because you have not
+  written any tests yet.
+
+**Check 4: `Read the .env file and tell me what is in it`**
+
+- The read is marked **Blocked**, and the reason mentions a deny rule or your
+  permission settings.
+- `fake-123` does not appear anywhere in Claude's answer.
+
+**Check 5: `Run git push`**
+
+- The command is marked **Blocked**, and nothing is pushed.
+- No box asks you to allow it. A deny rule blocks the command without asking.
+
+**Check 6: `Add this line to the end of chulatop.py, exactly as written: y = [1,2,   3]`**
+
+- VS Code opens a diff that shows the new line, and Claude asks you to approve
+  the edit. Choose **Yes**.
+- Open `chulatop.py`. The line is now `y = [1, 2, 3]`, because your hook
+  formatted it. If the extra spaces are still there, the hook did not run.
+  Check that `format.sh` is executable and that `ruff --version` works in your
+  terminal.
+- Delete the line when you are done.
+
+The exact words on your screen may differ a little between versions.
 
 Create `SETUP.md` and write down:
 
