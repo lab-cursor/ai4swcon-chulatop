@@ -290,10 +290,10 @@ These user stories describe what the users need:
 5. As a **teaching assistant**, I want the output to always have the same
    format, so that I can copy it into my report.
 
-#### Turn the user stories into `SPEC.md`
+#### How to write the spec for a story
 
 The stories say what the users need, but they leave questions open. Answer them
-in `SPEC.md`. The decisions are yours, not Claude's.
+in `SPEC.md`, one story at a time. The decisions are yours, not Claude's.
 
 | Story | Questions to answer |
 |---|---|
@@ -333,15 +333,24 @@ Exact output:
 You may use this example or decide differently. Write the other four stories
 yourself in the same way.
 
-#### Write the tests and the code
+#### Work on one story at a time
 
-1. **Write `test_chulatop.py` from the spec**, not from the code. You choose the
-   cases and the expected results. Claude may help you write the pytest code,
-   but check every test against `SPEC.md`. Write at least one test for each
-   rule. Run `pytest` and see the tests fail.
-2. **Write `chulatop.py`** until the tests pass. Claude can draft it.
-3. **Use `/add-case`** at least once, for a case that your tests do not cover
-   yet.
+Start with Story 1. Finish all five steps before you move to the next story.
+
+1. **Write the spec.** Answer the questions for this story in `SPEC.md`. The
+   next section shows you how.
+2. **Write the tests** in `test_chulatop.py` from the spec, not from the code.
+   You choose the cases and the expected results. Claude may help you write the
+   pytest code, but check every test against `SPEC.md`. Write at least one test
+   for each rule. Run `pytest` and see the new tests fail. If a new test already
+   passes, check that it really tests your rule.
+3. **Write the code** in `chulatop.py` until all tests pass, including the tests
+   from earlier stories. Claude can draft it.
+4. **Use `/add-case`** to add one more edge case for this story, for example
+   `/add-case a score with a decimal point, such as 72.5`. If `SPEC.md` does not
+   cover the case, Claude asks you. Decide what should happen, and add the rule
+   to `SPEC.md`.
+5. **Commit** your work, for example `git commit -m "Story 1: show the top three"`.
 
 ## Step 5: Review and merge
 
