@@ -181,12 +181,13 @@ Your allow rules do not work until you do. Check that the prompt box shows
   the terminal). It must end in `ai4swcon-chulatop`. Then check that the file is
   at `.claude/settings.json`.
 
+This is what it looks like in VS Code:
+
+<img src="images/status-vscode.png" width="360" alt="The Status window in VS Code, with the line Setting sources: User settings, Shared project settings highlighted">
+
 This is what it looks like in the terminal:
 
 ![The Status tab in the terminal, with the line "Setting sources: User settings, Shared project settings" highlighted](images/status-cli.png)
-
-This screen also shows your email address. Hide it before you share a
-screenshot.
 
 **Check 2: `/permissions`**
 

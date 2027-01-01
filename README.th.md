@@ -170,11 +170,13 @@ SECRET=fake-123
 - บรรทัด **Setting sources** มีคำว่า `Shared project settings` ซึ่งก็คือไฟล์ `.claude/settings.json` ของนิสิต อาจเห็น `User settings` ด้วย ซึ่งเป็นการตั้งค่าส่วนตัวที่ใช้กับทุกโปรเจกต์
 - ถ้าไม่มี `Shared project settings` ให้ดูที่ **Working folder** (ใน terminal คือ `cwd`) ซึ่งต้องลงท้ายด้วย `ai4swcon-chulatop` จากนั้นตรวจว่าไฟล์อยู่ที่ `.claude/settings.json`
 
+ใน VS Code จะมีหน้าตาแบบนี้:
+
+<img src="images/status-vscode.png" width="360" alt="หน้าต่าง Status ใน VS Code โดยเน้นบรรทัด Setting sources: User settings, Shared project settings">
+
 ใน terminal จะมีหน้าตาแบบนี้:
 
 ![แท็บ Status ใน terminal โดยเน้นบรรทัด "Setting sources: User settings, Shared project settings"](images/status-cli.png)
-
-หน้าจอนี้แสดงอีเมลของนิสิตด้วย ให้ปิดบังอีเมลก่อนแชร์ภาพหน้าจอ
 
 **ข้อ 2: `/permissions`**
 
