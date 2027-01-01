@@ -173,10 +173,20 @@ Your allow rules do not work until you do. Check that the prompt box shows
 
 **Check 1: `/status`**
 
-- A window called **Status** opens.
-- The `Setting sources` line includes your project settings. If it does not,
-  check that the file is at `.claude/settings.json` and that you opened the
-  `ai4swcon-chulatop` folder itself in VS Code.
+- A window called **Status** opens. In the terminal, it is the **Status** tab.
+- The **Setting sources** line includes
+  `Shared project settings`. That is your `.claude/settings.json`. You may also
+  see `User settings`, which are your own settings for all projects.
+- If `Shared project settings` is missing, look at **Working folder** (`cwd` in
+  the terminal). It must end in `ai4swcon-chulatop`. Then check that the file is
+  at `.claude/settings.json`.
+
+This is what it looks like in the terminal:
+
+![The Status tab in the terminal, with the line "Setting sources: User settings, Shared project settings" highlighted](images/status-cli.png)
+
+This screen also shows your email address. Hide it before you share a
+screenshot.
 
 **Check 2: `/permissions`**
 
