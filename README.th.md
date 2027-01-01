@@ -176,7 +176,7 @@ SECRET=fake-123
 
 ใน terminal จะมีหน้าตาแบบนี้:
 
-![แท็บ Status ใน terminal โดยเน้นบรรทัด "Setting sources: User settings, Shared project settings"](images/status-cli.png)
+<img src="images/status-cli.png" width="500" alt="แท็บ Status ใน terminal โดยเน้นบรรทัด Setting sources: User settings, Shared project settings">
 
 **ข้อ 2: `/permissions`**
 
