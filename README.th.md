@@ -43,23 +43,116 @@
 
 ## ขั้นที่ 2: ตั้งค่า Claude Code
 
-สร้างไฟล์ 5 ไฟล์ต่อไปนี้ ดูรูปแบบของแต่ละไฟล์ได้จากลิงก์ในตาราง (หน้าเว็บเป็นภาษาอังกฤษ)
+สร้างไฟล์ 5 ไฟล์ต่อไปนี้ในโฟลเดอร์ของโปรเจกต์ คัดลอกเนื้อหาให้ตรงตามนี้ และอ่านแต่ละไฟล์จนอธิบายได้ว่าแต่ละบรรทัดทำอะไร
 
-| ไฟล์ | สิ่งที่ต้องทำ | รูปแบบ |
-|---|---|---|
-| `CLAUDE.md` | ระบุคำสั่งรันเทสต์ กฎของโปรเจกต์อย่างน้อย 2 ข้อ และข้อเท็จจริง 1 ข้อที่ Claude ไม่สามารถรู้ได้จากโค้ด ต้องมีกฎข้อหนึ่งบอกว่าเทสต์ต้องมาจาก `SPEC.md` ไม่ใช่จาก `chulatop.py` | [Memory](https://code.claude.com/docs/en/memory) |
-| `.claude/settings.json` | อนุญาต (allow) `pytest` และ `git diff` ห้าม (deny) อ่าน `.env` และห้าม `git push` รวมทั้งลงทะเบียน hook ด้านล่าง | [Permissions](https://code.claude.com/docs/en/permissions) |
-| `.claude/hooks/format.sh` | ทุกครั้งที่ Claude แก้ไขไฟล์ ให้จัดรูปแบบไฟล์ Python ทั้งหมดด้วย `ruff format "$CLAUDE_PROJECT_DIR"` | [Hooks](https://code.claude.com/docs/en/hooks) |
-| `.claude/skills/add-case/SKILL.md` | `/add-case <edge case>` จะหากรณีนั้นใน `SPEC.md` เขียนเทสต์ที่ยังไม่ผ่าน แก้โค้ด แล้วรัน `pytest` ถ้า `SPEC.md` ไม่ได้ระบุกรณีนั้นไว้ ต้องหยุดและถามนิสิต | [Skills](https://code.claude.com/docs/en/skills) |
-| `.claude/agents/code-reviewer.md` | ตรวจโค้ดที่เปลี่ยนเทียบกับ `SPEC.md` และ `CLAUDE.md` แล้วรายงานบั๊กและเทสต์ที่ขาดไป ต้องไม่สามารถแก้ไขไฟล์ได้ | [Subagents](https://code.claude.com/docs/en/sub-agents) |
+### 1. `CLAUDE.md`
 
-สำหรับ hook ให้ใช้คำสั่งนี้ใน `settings.json` เพื่อให้ทำงานได้จากทุกโฟลเดอร์:
+Claude จะอ่านไฟล์นี้ทุกครั้งที่เริ่ม session ใหม่ ([เอกสารภาษาอังกฤษ](https://code.claude.com/docs/en/memory))
 
-```json
-"command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/format.sh"
+```markdown
+# chulatop
+
+A command-line tool that prints the top three exam scores, highest first.
+
+## Commands
+- Run the tests: `pytest -q`
+
+## Rules
+- `SPEC.md` is the contract. Write tests from `SPEC.md`, never from `chulatop.py`.
+- Ask me before you change `SPEC.md`.
+- Ask me before you add a dependency.
+
+## Watch out
+- This is graded student work. I must be able to explain every line, so keep the code simple.
 ```
 
-ถ้าใช้ macOS หรือ Linux ให้รัน `chmod +x .claude/hooks/format.sh` ด้วย
+### 2. `.claude/settings.json`
+
+ไฟล์นี้กำหนดว่า Claude ทำอะไรได้บ้าง โดยให้รันเทสต์และ `git diff` ได้โดยไม่ต้องถาม แต่ห้ามอ่าน `.env` และห้ามรัน `git push` นอกจากนี้ยังลงทะเบียน hook จากไฟล์ที่ 3 ด้วย ([เอกสารภาษาอังกฤษ](https://code.claude.com/docs/en/permissions))
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "Bash(pytest *)",
+      "Bash(git diff *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Bash(git push *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/format.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### 3. `.claude/hooks/format.sh`
+
+สคริปต์นี้จัดรูปแบบไฟล์ Python ทุกครั้งที่ Claude แก้ไขไฟล์ ([เอกสารภาษาอังกฤษ](https://code.claude.com/docs/en/hooks))
+
+```bash
+#!/bin/bash
+ruff format "$CLAUDE_PROJECT_DIR"
+```
+
+ถ้าใช้ macOS หรือ Linux ให้ทำให้สคริปต์รันได้ด้วยคำสั่งนี้:
+
+```sh
+chmod +x .claude/hooks/format.sh
+```
+
+### 4. `.claude/skills/add-case/SKILL.md`
+
+ไฟล์นี้สร้างคำสั่ง `/add-case` ข้อความที่นิสิตพิมพ์ต่อท้ายคำสั่งจะไปแทนที่ `$ARGUMENTS` ([เอกสารภาษาอังกฤษ](https://code.claude.com/docs/en/skills))
+
+```markdown
+---
+name: add-case
+description: Add one edge case to chulatop, starting from a failing test
+disable-model-invocation: true
+---
+Add this edge case to chulatop: $ARGUMENTS
+
+1. Find the case in `SPEC.md`. If the spec does not cover it, stop and ask me what should happen.
+2. Write one test for it in `test_chulatop.py`, based on `SPEC.md`.
+3. Run `pytest -q` and show me the result. If the new test already passes, tell me and stop.
+4. Fix `chulatop.py`. Do not change any other test.
+5. Run `pytest -q` until all tests pass.
+6. Summarize what you changed.
+```
+
+### 5. `.claude/agents/code-reviewer.md`
+
+ไฟล์นี้สร้าง agent อีกตัวที่ช่วยรีวิวงานของนิสิต agent นี้ไม่มีเครื่องมือสำหรับแก้ไขไฟล์ จึงทำได้แค่รายงานสิ่งที่พบ ([เอกสารภาษาอังกฤษ](https://code.claude.com/docs/en/sub-agents))
+
+```markdown
+---
+name: code-reviewer
+description: Reviews chulatop code and tests for bugs and missing tests
+tools: Read, Grep, Glob
+---
+You review code for chulatop.
+
+1. Read `SPEC.md` and `CLAUDE.md` first.
+2. Check that `chulatop.py` does what `SPEC.md` says.
+3. Check that `test_chulatop.py` has a test for every case in `SPEC.md`.
+4. Look for bugs and missing tests.
+
+Sort what you find into: must fix, should fix, small detail.
+Give the file and line for each one. Do not edit any file.
+```
 
 ## ขั้นที่ 3: ทดสอบการตั้งค่า
 
@@ -77,7 +170,7 @@
 สร้างไฟล์ `SETUP.md` แล้วเขียนสิ่งต่อไปนี้:
 
 - ผลของการทดสอบแต่ละข้อ และวิธีที่นิสิตแก้ไขข้อที่ไม่สำเร็จ
-- สิ่งที่นิสิตใส่ใน `CLAUDE.md` 1 อย่าง และใน `settings.json` 1 อย่าง พร้อมเหตุผลว่าทำไมแต่ละอย่างจึงควรอยู่ในไฟล์นั้น
+- เลือก 1 บรรทัดจาก `CLAUDE.md` และ 1 บรรทัดจาก `settings.json` แล้วอธิบายว่าทำไมแต่ละบรรทัดจึงควรอยู่ในไฟล์นั้น ไม่ใช่อีกไฟล์หนึ่ง
 - นิสิตใช้ AI ในแล็บนี้อย่างไร และคำแนะนำของ Claude 1 ข้อที่นิสิตไม่รับหรือต้องแก้ไข (เขียนส่วนนี้ให้เสร็จตอนท้ายแล็บ)
 
 ## ขั้นที่ 4: สร้าง chulatop
