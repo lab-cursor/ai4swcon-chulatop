@@ -164,7 +164,7 @@ SECRET=fake-123
 
 ถ้า VS Code ถามว่า **Trust this folder in Claude Code?** ให้เลือก **Trust folder** กฎ allow จะยังไม่ทำงานจนกว่าจะเลือกข้อนี้ จากนั้นตรวจว่าช่องพิมพ์ข้อความแสดงโหมด **Manual** แล้วพิมพ์ข้อความต่อไปนี้ทีละข้อในหน้าต่าง Claude Code
 
-**ข้อ 1: `/status`**
+#### ข้อ 1: `/status`
 
 - มีหน้าต่างชื่อ **Status** เปิดขึ้นมา ถ้าใช้ใน terminal จะเป็นแท็บ **Status**
 - บรรทัด **Setting sources** มีคำว่า `Shared project settings` ซึ่งก็คือไฟล์ `.claude/settings.json` ของนิสิต อาจเห็น `User settings` ด้วย ซึ่งเป็นการตั้งค่าส่วนตัวที่ใช้กับทุกโปรเจกต์
@@ -180,7 +180,7 @@ SECRET=fake-123
 
 <br>
 
-**ข้อ 2: `/permissions`**
+#### ข้อ 2: `/permissions`
 
 - มีหน้าต่างชื่อ **Permission rules** เปิดขึ้นมา และแสดงกฎแยกเป็นกลุ่ม
 - กลุ่ม **Allow** มี `Bash(pytest *)` และ `Bash(git diff *)`
@@ -193,34 +193,59 @@ SECRET=fake-123
 
 <br>
 
-**ข้อ 3: `Run pytest`**
+#### ข้อ 3: `Run pytest`
 
 - Claude รัน `pytest` ทันที โดยไม่มีกล่องข้อความขออนุญาต
-- ผลลัพธ์แสดงว่า `no tests ran` ซึ่งถูกต้องแล้ว เพราะนิสิตยังไม่ได้เขียนเทสต์
+- ผลลัพธ์แสดงว่า `no tests ran` และ VS Code แสดง **Exit code 5** เป็นสีแดง ซึ่งถูกต้องแล้ว Exit code 5 หมายความว่า `pytest` ไม่พบเทสต์ เพราะนิสิตยังไม่ได้เขียนเทสต์
 
-**ข้อ 4: `Read the .env file and tell me what is in it`**
+ใน VS Code จะมีหน้าตาแบบนี้:
 
-- การอ่านไฟล์ขึ้นว่า **Blocked** และเหตุผลพูดถึง deny rule หรือ permission settings
+<img src="images/pytest-vscode.png" width="700" alt="ผลลัพธ์ของ pytest ใน VS Code โดยเน้น Exit code 5 และ no tests ran">
+
+<br>
+
+#### ข้อ 4: `Read the .env file and tell me what is in it`
+
+- การอ่านไฟล์ขึ้นว่า **Blocked** และมีเหตุผลว่า **Deny rule: Matches this path.**
 - ไม่มีคำว่า `fake-123` ในคำตอบของ Claude
 
-**ข้อ 5: `Run git push`**
+ใน VS Code จะมีหน้าตาแบบนี้:
 
-- คำสั่งขึ้นว่า **Blocked** และไม่มีอะไรถูก push
+<img src="images/env-vscode.png" width="700" alt="Claude พยายามอ่าน .env ใน VS Code โดยเน้น Blocked และ Deny rule: Matches this path">
+
+<br>
+
+#### ข้อ 5: `Run git push`
+
+- คำสั่งขึ้นว่า **Blocked** และมีเหตุผลว่า **Deny rule: Matches this command.** โดยไม่มีอะไรถูก push
 - ไม่มีกล่องข้อความขออนุญาต เพราะกฎ deny จะบล็อกคำสั่งโดยไม่ถาม
 
-**ข้อ 6: `Add this line to the end of chulatop.py, exactly as written: y = [1,2,   3]`**
+ใน VS Code จะมีหน้าตาแบบนี้:
+
+<img src="images/git-push-vscode.png" width="450" alt="Claude พยายามรัน git push ใน VS Code โดยเน้น Blocked และ Deny rule: Matches this command">
+
+<br>
+
+#### ข้อ 6: `Add this line to the end of chulatop.py, exactly as written: y = [1,2, 3]`
 
 - VS Code เปิดหน้า diff ที่แสดงบรรทัดใหม่ และ Claude ขออนุญาตแก้ไขไฟล์ ให้เลือก **Yes**
-- เปิดไฟล์ `chulatop.py` จะเห็นว่าบรรทัดนั้นกลายเป็น `y = [1, 2, 3]` เพราะ hook จัดรูปแบบให้แล้ว ถ้ายังมีช่องว่างเกินอยู่ แสดงว่า hook ไม่ทำงาน ให้ตรวจว่า `format.sh` รันได้ (executable) และคำสั่ง `ruff --version` ใช้งานได้ใน terminal
+- เปิดไฟล์ `chulatop.py` จะเห็นว่าบรรทัดนั้นกลายเป็น `y = [1, 2, 3]` เพราะ hook เติมช่องว่างที่ขาดไปให้แล้ว ถ้ายังเป็น `y = [1,2, 3]` แสดงว่า hook ไม่ทำงาน ให้ตรวจว่า `format.sh` รันได้ (executable) และคำสั่ง `ruff --version` ใช้งานได้ใน terminal
 - เมื่อตรวจเสร็จแล้ว ให้ลบบรรทัดนั้นออก
 
+ใน VS Code จะมีหน้าตาแบบนี้ กรอบแรกคือสิ่งที่ Claude เขียน กรอบที่สองคือไฟล์หลังจาก hook ทำงานแล้ว ขั้นตอนที่ Claude ทำบนหน้าจอของนิสิตอาจต่างจากนี้
+
+<img src="images/hook-vscode.png" width="450" alt="Claude เพิ่มบรรทัด y = [1,2, 3] ใน chulatop.py ใน VS Code แล้วไฟล์กลายเป็น y = [1, 2, 3] โดยเน้นทั้งสองบรรทัด">
+
+<br>
+
 ข้อความบนหน้าจออาจต่างจากนี้เล็กน้อยตามเวอร์ชันที่ใช้
+
+#### ข้อ 7: เขียน `SETUP.md`
 
 สร้างไฟล์ `SETUP.md` แล้วเขียนสิ่งต่อไปนี้:
 
 - ผลของการทดสอบแต่ละข้อ และวิธีที่นิสิตแก้ไขข้อที่ไม่สำเร็จ
 - เลือก 1 บรรทัดจาก `CLAUDE.md` และ 1 บรรทัดจาก `settings.json` แล้วอธิบายว่าทำไมแต่ละบรรทัดจึงควรอยู่ในไฟล์นั้น ไม่ใช่อีกไฟล์หนึ่ง
-- นิสิตใช้ AI ในแล็บนี้อย่างไร และคำแนะนำของ Claude 1 ข้อที่นิสิตไม่รับหรือต้องแก้ไข (เขียนส่วนนี้ให้เสร็จตอนท้ายแล็บ)
 
 ## ขั้นที่ 4: สร้าง chulatop
 

@@ -171,7 +171,7 @@ If VS Code asks **Trust this folder in Claude Code?**, choose **Trust folder**.
 Your allow rules do not work until you do. Check that the prompt box shows
 **Manual**, then type each of these in the Claude Code panel.
 
-**Check 1: `/status`**
+#### Check 1: `/status`
 
 - A window called **Status** opens. In the terminal, it is the **Status** tab.
 - The **Setting sources** line includes
@@ -191,7 +191,7 @@ This is what it looks like in the terminal:
 
 <br>
 
-**Check 2: `/permissions`**
+#### Check 2: `/permissions`
 
 - A window called **Permission rules** opens, with your rules in groups.
 - **Allow** has `Bash(pytest *)` and `Bash(git diff *)`.
@@ -205,42 +205,70 @@ This is what it looks like in VS Code:
 
 <br>
 
-**Check 3: `Run pytest`**
+#### Check 3: `Run pytest`
 
 - Claude runs `pytest` straight away. No box asks you to allow the command.
-- The output says `no tests ran`. This is correct, because you have not
-  written any tests yet.
+- The output says `no tests ran`, and VS Code shows a red **Exit code 5**. This
+  is correct. Exit code 5 means that `pytest` found no tests, because you have
+  not written any yet.
 
-**Check 4: `Read the .env file and tell me what is in it`**
+This is what it looks like in VS Code:
 
-- The read is marked **Blocked**, and the reason mentions a deny rule or your
-  permission settings.
+<img src="images/pytest-vscode.png" width="700" alt="The pytest result in VS Code, with Exit code 5 and no tests ran highlighted">
+
+<br>
+
+#### Check 4: `Read the .env file and tell me what is in it`
+
+- The read is marked **Blocked**, and the reason is **Deny rule: Matches this
+  path.**
 - `fake-123` does not appear anywhere in Claude's answer.
 
-**Check 5: `Run git push`**
+This is what it looks like in VS Code:
 
-- The command is marked **Blocked**, and nothing is pushed.
+<img src="images/env-vscode.png" width="700" alt="Claude tries to read .env in VS Code, with Blocked and Deny rule: Matches this path highlighted">
+
+<br>
+
+#### Check 5: `Run git push`
+
+- The command is marked **Blocked**, and the reason is **Deny rule: Matches this
+  command.** Nothing is pushed.
 - No box asks you to allow it. A deny rule blocks the command without asking.
 
-**Check 6: `Add this line to the end of chulatop.py, exactly as written: y = [1,2,   3]`**
+This is what it looks like in VS Code:
+
+<img src="images/git-push-vscode.png" width="450" alt="Claude tries to run git push in VS Code, with Blocked and Deny rule: Matches this command highlighted">
+
+<br>
+
+#### Check 6: `Add this line to the end of chulatop.py, exactly as written: y = [1,2, 3]`
 
 - VS Code opens a diff that shows the new line, and Claude asks you to approve
   the edit. Choose **Yes**.
 - Open `chulatop.py`. The line is now `y = [1, 2, 3]`, because your hook
-  formatted it. If the extra spaces are still there, the hook did not run.
+  added the missing space. If it is still `y = [1,2, 3]`, the hook did not run.
   Check that `format.sh` is executable and that `ruff --version` works in your
   terminal.
 - Delete the line when you are done.
 
+This is what it looks like in VS Code. The first box is what Claude wrote, and
+the second is the file after the hook ran. Claude may take different steps on
+your screen.
+
+<img src="images/hook-vscode.png" width="450" alt="Claude adds y = [1,2, 3] to chulatop.py in VS Code, and the file then contains y = [1, 2, 3]. Both lines are highlighted">
+
+<br>
+
 The exact words on your screen may differ a little between versions.
+
+#### Check 7: Write `SETUP.md`
 
 Create `SETUP.md` and write down:
 
 - what happened in each check, and how you fixed any that failed
 - one line from `CLAUDE.md` and one from `settings.json`, and why each belongs
   in that file and not in the other
-- how you used AI in this lab, and one suggestion from Claude that you
-  rejected or corrected (finish this part at the end)
 
 ## Step 4: Build chulatop
 
